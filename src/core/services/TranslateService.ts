@@ -22,7 +22,7 @@ export interface ILocaleService {
  * @summary This class implements the `ILocaleService` interface to manage translations, current language, available languages, subscriptions to language change events, and localized dictionaries. It acts as the central point for handling internationalization in the application.
  * @param {SupportedLocales} lang - The language code for supported locales.
  * @param {string} key - The translation key used to retrieve localized values.
- * @param {() => void} callback - A function to be executed when the language changes.
+ * @param {function} callback - A function to be executed when the language changes.
  * @return {void|Promise<void>|string|LocaleDictionary|SupportedLocales|SupportedLocales[]} Depending on the method called, return types vary accordingly.
  * @class
  * @example
@@ -79,7 +79,7 @@ class TranslateServiceImpl implements ILocaleService {
 	 * @description Sets a translation context for grouped keys.
 	 * @summary Creates a scoped accessor for translations within a specific context, simplifying retrieval of grouped keys.
 	 * @param {string} ctx - The translation context prefix (e.g., "errors").
-	 * @return {{ get: (key: string) => string }} An object exposing a `get` function to resolve context-based translations.
+	 * @return {Object} An object exposing a `get` function to resolve context-based translations.
 	 */
 	setContext(ctx: string) {
 		return {
@@ -148,7 +148,7 @@ class TranslateServiceImpl implements ILocaleService {
 	/**
 	 * @description Subscribes to language change events.
 	 * @summary Registers a callback to be executed whenever the language changes.
-	 * @param {() => void} callback - Function to call when the language changes.
+	 * @param {function} callback - Function to call when the language changes.
 	 * @return {void} No return value.
 	 */
 	subscribe(callback: () => void) {
@@ -158,7 +158,7 @@ class TranslateServiceImpl implements ILocaleService {
 	/**
 	 * @description Unsubscribes from language change events.
 	 * @summary Removes a previously registered callback for language changes.
-	 * @param {() => void} callback - Function to remove from the event listener.
+	 * @param {function} callback - Function to remove from the event listener.
 	 * @return {void} No return value.
 	 */
 	unsubscribe(callback: () => void) {

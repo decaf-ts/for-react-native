@@ -3,6 +3,7 @@ import { PARENT_TOKEN, tokenizePath, } from "./utils";
 import { ValidatorFactory } from "./ValidationFactory";
 import { ControlFieldProps, RnDecafCrudFieldProps } from "./types";
 import { escapeHtml, HTML5CheckTypes, HTML5InputTypes, parseToNumber } from "@decaf-ts/ui-decorators";
+import type { FieldProperties } from "@decaf-ts/ui-decorators";
 
 /**
  * @description Service class to manage form state, controls, and validations across nested forms.
@@ -55,6 +56,40 @@ export class RnFormService {
 	 * @summary Contains both field controls and nested `RnFormService` instances representing child forms.
 	 */
 	private controls: Map<string, ControlFieldProps | RnFormService> = new Map();
+
+	/**
+	 * @description Resolves whether a control must be excluded from form participation.
+	 * @summary Option B: a control whose props resolve with boolean `hidden === true`
+	 * is not registered or submitted unless the explicit `includeHidden` opt-in is
+	 * set. Legacy `CrudOperationKeys[]` operation gates are unaffected.
+	 * @param {Partial<FieldProperties>} [props] - Control properties to inspect.
+	 * @return {boolean} `true` when the control must be skipped.
+	 * @private
+	 */
+	private static isHiddenControlProps(props: Partial<FieldProperties> | undefined): boolean {
+		if (!props) return false;
+		if (props.includeHidden === true) return false;
+		return props.hidden === true;
+	}
+
+	/**
+	 * @description Resolves whether a render definition must skip form participation.
+	 * @summary Option B helper shared with the renderer: a definition is hidden
+	 * when it (or an ancestor/class root) resolves hidden by a boolean flag, unless
+	 * the `includeHidden` opt-in is set. Legacy array operation gates are ignored.
+	 * @param {Partial<FieldProperties>} [props] - Definition props.
+	 * @param {boolean} [inheritedHidden=false] - Whether an ancestor is hidden.
+	 * @param {boolean} [hideSatisfied] - Class-level hide gate result, when present.
+	 * @return {boolean} `true` when the definition must be excluded from the form.
+	 */
+	static resolvesHidden(
+		props: Partial<FieldProperties> | undefined,
+		inheritedHidden: boolean = false,
+		hideSatisfied?: boolean
+	): boolean {
+		if (props?.includeHidden === true) return false;
+		return inheritedHidden || props?.hidden === true || hideSatisfied === false;
+	}
 
 	/**
 	 * @description Reference to the parent form service if this form is nested.
@@ -158,6 +193,7 @@ export class RnFormService {
 				data[key] = props.getParsedData();
 				continue;
 			}
+			if (RnFormService.isHiddenControlProps(props)) continue;
 
 			let value: any = this.getValues(props.path);
 			if (!HTML5CheckTypes.includes(props.type)) {
@@ -252,6 +288,7 @@ export class RnFormService {
 	/**
 	 * @description Adds a control to the form.
 	 * @summary Registers a new control with validators into the current form or a nested child form, based on the `childOf` property.
+	 * A control that is hidden and not opted in via `includeHidden` is returned without being registered.
 	 * @param {RnDecafCrudFieldProps} props - Field configuration including validation and metadata.
 	 * @return {ControlFieldProps} The registered control properties.
 	 */
@@ -267,6 +304,10 @@ export class RnFormService {
 
 		const validator = ValidatorFactory.validatorsFromProps(validatorProps);
 		const fieldProps: ControlFieldProps = { ...validatorProps, validateFn: validator };
+
+		// Option B: keep the descriptor for rendering but skip registration for a
+		// hidden control unless the explicit `includeHidden` opt-in is set.
+		if (RnFormService.isHiddenControlProps(fieldProps)) return fieldProps;
 
 		this.controls.set(name, fieldProps);
 		return fieldProps;

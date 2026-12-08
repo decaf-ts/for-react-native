@@ -1,6 +1,9 @@
 ![Banner](./workdocs/assets/decaf-logo.svg)
+## Typescript Template
 
-# Decaf's React Native Module
+This repository is meant to provide an enterprise template for any standard Typescript project
+
+> Release docs refreshed on 2025-11-26. See [workdocs/reports/RELEASE_NOTES.md](./workdocs/reports/RELEASE_NOTES.md) for ticket summaries.
 
 ![Licence](https://img.shields.io/github/license/decaf-ts/for-react-native.svg?style=plastic)
 ![GitHub language count](https://img.shields.io/github/languages/count/decaf-ts/for-react-native?style=plastic)
@@ -15,11 +18,6 @@
 ![Pull Requests](https://img.shields.io/github/issues-pr-closed/decaf-ts/for-react-native.svg)
 ![Maintained](https://img.shields.io/badge/Maintained%3F-yes-green.svg)
 
-![Line Coverage](workdocs/reports/coverage/badge-lines.svg)
-![Function Coverage](workdocs/reports/coverage/badge-functions.svg)
-![Statement Coverage](workdocs/reports/coverage/badge-statements.svg)
-![Branch Coverage](workdocs/reports/coverage/badge-branches.svg)
-
 ![Forks](https://img.shields.io/github/forks/decaf-ts/for-react-native.svg)
 ![Stars](https://img.shields.io/github/stars/decaf-ts/for-react-native.svg)
 ![Watchers](https://img.shields.io/github/watchers/decaf-ts/for-react-native.svg)
@@ -29,26 +27,65 @@
 
 Documentation available [here](https://decaf-ts.github.io/for-react-native/)
 
+Minimal size: ##PACKAGE_SIZE## kb gzipped
+
+
 ### Description
 
-A very versatile persistence layer. from smart contracts, Digital wallets or just regular database access
+No one needs the hassle of setting up new repos every time.
+
+Now you can create new repositories from this template and enjoy having everything set up for you.
+
+
 
 ### How to Use
 
-- [Initial Setup](./tutorials/For%20Developers.md#_initial-setup_)
-- [Installation](./tutorials/For%20Developers.md#installation)
+- [Initial Setup](./workdocs/tutorials/For%20Developers.md#_initial-setup_)
+- [Installation](./workdocs/tutorials/For%20Developers.md#installation)
+- [Scripts](./workdocs/tutorials/For%20Developers.md#scripts)
+- [Linting](./workdocs/tutorials/For%20Developers.md#testing)
+- [CI/CD](./workdocs/tutorials/For%20Developers.md#continuous-integrationdeployment)
+- [Publishing](./workdocs/tutorials/For%20Developers.md#publishing)
+- [Structure](./workdocs/tutorials/For%20Developers.md#repository-structure)
+- [IDE Integrations](./workdocs/tutorials/For%20Developers.md#ide-integrations)
+  - [VSCode(ium)](./workdocs/tutorials/For%20Developers.md#visual-studio-code-vscode)
+  - [WebStorm](./workdocs/tutorials/For%20Developers.md#webstorm)
+- [Considerations](./workdocs/tutorials/For%20Developers.md#considerations)
+
+
+
+
+## Coding Principles
+
+- group similar functionality in folders (analog to namespaces but without any namespace declaration)
+- one class per file;
+- one interface per file (unless interface is just used as a type);
+- group types as other interfaces in a types.ts file per folder;
+- group constants or enums in a constants.ts file per folder;
+- group decorators in a decorators.ts file per folder;
+- always import from the specific file, never from a folder or index file (exceptions for dependencies on other packages);
+- prefer the usage of established design patters where applicable:
+  - Singleton (can be an anti-pattern. use with care);
+  - factory;
+  - observer;
+  - strategy;
+  - builder;
+  - etc;
+
+## Release Documentation Hooks
+Stay aligned with the automated release pipeline by reviewing [Release Notes](./workdocs/reports/RELEASE_NOTES.md) and [Dependencies](./workdocs/reports/DEPENDENCIES.md) after trying these recipes (updated on 2025-11-26).
+
 
 ### Related
 
-[![decaf-ts](https://github-readme-stats.vercel.app/api/pin/?username=decaf-ts&repo=decaf-ts)](https://github.com/decaf-ts/decaf-ts)
-[![ui-decorators](https://github-readme-stats.vercel.app/api/pin/?username=decaf-ts&repo=ui-decorators)](https://github.com/decaf-ts/ui-decorators)
-[![styles](https://github-readme-stats.vercel.app/api/pin/?username=decaf-ts&repo=styles)](https://github.com/decaf-ts/styles)
-[![decorator-validation](https://github-readme-stats.vercel.app/api/pin/?username=decaf-ts&repo=decorator-validation)](https://github.com/decaf-ts/decorator-validation)
-[![db-decorators](https://github-readme-stats.vercel.app/api/pin/?username=decaf-ts&repo=db-decorators)](https://github.com/decaf-ts/db-decorators)
+[![Readme Card](https://github-readme-stats.vercel.app/api/pin/?username=decaf-ts&repo=ts-workspace)](https://github.com/decaf-ts/ts-workspace)
 
 ### Social
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/decaf-ts/)
+
+
+
 
 #### Languages
 
@@ -59,59 +96,22 @@ A very versatile persistence layer. from smart contracts, Digital wallets or jus
 
 ## Getting help
 
-If you have bug reports, questions or suggestions
-please [create a new issue](https://github.com/decaf-ts/ts-workspace/issues/new/choose).
+If you have bug reports, questions or suggestions please [create a new issue](https://github.com/decaf-ts/ts-workspace/issues/new/choose).
 
 ## Contributing
 
-I am grateful for any contributions made to this project. Please read [this](./workdocs/98-Contributing.md) to get
-started.
+I am grateful for any contributions made to this project. Please read [this](./workdocs/98-Contributing.md) to get started.
 
 ## Supporting
 
-The first and easiest way you can support it is by [Contributing](./workdocs/98-Contributing.md). Even just finding a
-typo in the documentation is important.
+The first and easiest way you can support it is by [Contributing](./workdocs/98-Contributing.md). Even just finding a typo in the documentation is important.
 
 Financial support is always welcome and helps keep both me and the project alive and healthy.
 
-So if you can, if this project in any way. either by learning something or simply by helping you save precious time,
-please consider donating.
+So if you can, if this project in any way. either by learning something or simply by helping you save precious time, please consider donating.
 
 ## License
 
-This project is released under the [MIT License](./LICENSE.md).
+This project is licensed under the Mozilla Public License 2.0 (MPL-2.0). See `./LICENSE.md` for a Fair Usage Addendum that explains when AGPL-3.0 applies (automated AI/Decaf MCP code generation and non-deterministic UI generation).
 
 By developers, for developers...
-
-# Expo app 👋
-
-## Get started
-
-1. Start the app
-
-   ```bash
-    npm run start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project
-uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with
-  our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll
-  create a project that runs on Android, iOS, and the web.
-- [Nativewind](https://www.nativewind.dev/): Nativewind is a utility-first library for building native apps with
-  Tailwind CSS.
-- [Gluestack](https://gluestack.io/): Gluestack is a component library for building native apps with Tailwind CSS.
-

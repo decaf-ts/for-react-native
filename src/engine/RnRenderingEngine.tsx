@@ -58,14 +58,23 @@ export class RnRenderingEngine extends RenderingEngine {
 	 * @description Converts a `FieldDefinition` into a React element.
 	 * @summary Maps a field definition into a registered React component by retrieving the component from `ComponentRegistry`, attaching control props, registering children with `RnFormService`, and recursively rendering child components.
 	 * @param {FieldDefinition<RnDecafCrudFieldProps>} def - The field definition containing metadata, props, and children.
+	 * @param {boolean} [inheritedHidden=false] - Whether an ancestor was hidden by a boolean `hidden` flag; the field still renders but its subtree is excluded from form participation unless the `includeHidden` opt-in is set.
 	 * @return {React.ReactNode} The rendered React element for the field, or `null` if no component is found.
 	 */
-	private fromFieldDefinition(def: FieldDefinition<RnDecafCrudFieldProps>): React.ReactNode {
+	private fromFieldDefinition(def: FieldDefinition<RnDecafCrudFieldProps>, inheritedHidden: boolean = false): React.ReactNode {
 		const rendererId = def.rendererId || Math.random().toString(36).replace(".", "");
 		const form = RnFormService.get(rendererId);
 
+		// Option B: hidden-but-rendered definitions stay in the tree but do not
+		// register a form control unless the explicit `includeHidden` opt-in is set.
+		const hiddenDefinition = RnFormService.resolvesHidden(
+			def.props,
+			inheritedHidden,
+			(def as { hideSatisfied?: boolean }).hideSatisfied
+		);
+
 		let componentProps: RnDecafCrudFieldProps | ControlFieldProps = { ...def.props, formProvider: form };
-		if (def.props?.path) {
+		if (def.props?.path && !hiddenDefinition) {
 			componentProps = form.addFormControl(def.props);
 		}
 
@@ -80,10 +89,13 @@ export class RnRenderingEngine extends RenderingEngine {
 			if (child.props.childOf) form.addChild(child.props.childOf);
 
 			const { formId } = form.getFormIdPath();
-			return this.fromFieldDefinition({
-				...child,
-				rendererId: RnFormService.mountFormIdPath(formId, child.props.childOf),
-			});
+			return this.fromFieldDefinition(
+				{
+					...child,
+					rendererId: RnFormService.mountFormIdPath(formId, child.props.childOf),
+				},
+				hiddenDefinition
+			);
 		});
 
 		return (
